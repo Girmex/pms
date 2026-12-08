@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --theme-color: #2563eb;
+  --secondary-color: #c59b43;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+input[type="date"] {
+  cursor: pointer;
+}
+
+html.dark input[type="date"] {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-100;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-up-delay {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+@layer components {
+  .btn-primary {
+    background-color: var(--theme-color);
+    @apply text-white font-medium px-4 py-2 rounded-lg shadow-sm hover:opacity-90 transition disabled:opacity-50 inline-flex items-center justify-center gap-2;
+  }
+  .btn-secondary {
+    @apply bg-white border border-slate-300 text-slate-700 font-medium px-4 py-2 rounded-lg hover:bg-slate-50 transition disabled:opacity-50 inline-flex items-center justify-center gap-2 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-700;
+  }
+  .btn-danger {
+    @apply bg-rose-600 text-white font-medium px-4 py-2 rounded-lg hover:bg-rose-700 transition disabled:opacity-50 inline-flex items-center justify-center gap-2;
+  }
+  .card {
+    @apply bg-white rounded-xl border border-slate-200 shadow-sm dark:bg-slate-900 dark:border-slate-800;
+  }
+  .input {
+    @apply w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none bg-white dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100 dark:placeholder:text-slate-400;
+  }
+  .input:focus {
+    border-color: var(--theme-color);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-color) 22%, transparent);
+  }
+  .label {
+    @apply block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1 dark:text-slate-400;
+  }
+  .theme-tint {
+    background-color: color-mix(in srgb, var(--theme-color) 11%, transparent);
+    color: var(--theme-color);
+  }
+  .theme-tint-border {
+    border-color: color-mix(in srgb, var(--theme-color) 28%, transparent);
+  }
+  .theme-text-light {
+    color: color-mix(in srgb, var(--theme-color) 42%, white);
+  }
+  .secondary-tint {
+    background-color: color-mix(in srgb, var(--secondary-color) 12%, transparent);
+    color: var(--secondary-color);
+  }
+  .secondary-tint-border {
+    border-color: color-mix(in srgb, var(--secondary-color) 34%, transparent);
+  }
+  .secondary-text-light {
+    color: color-mix(in srgb, var(--secondary-color) 62%, white);
+  }
+  .accent-divider {
+    background: linear-gradient(90deg, var(--theme-color) 0%, var(--secondary-color) 100%);
+  }
+  .bg-architectural-grid {
+    background-image: linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
+
+/* Global dark mode surface, text, and border harmonization across all pages */
+html.dark .bg-white {
+  background-color: #0f172a;
+}
+html.dark .bg-slate-50 {
+  background-color: #1e293b;
+}
+html.dark .bg-slate-100 {
+  background-color: #1e293b;
+}
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-100:hover {
+  background-color: #334155;
+}
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: #f1f5f9;
+}
+html.dark .text-slate-700 {
+  color: #e2e8f0;
+}
+html.dark .text-slate-600 {
+  color: #cbd5e1;
+}
+html.dark .text-slate-500 {
+  color: #94a3b8;
+}
+html.dark .border-slate-200,
+html.dark .border-slate-300 {
+  border-color: #334155;
+}
+html.dark .border-slate-100,
+html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #1e293b;
+}
+html.dark .bg-rose-50 {
+  background-color: rgba(244, 63, 94, 0.14);
+}
+html.dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.14);
+}
+html.dark .bg-pink-50,
+html.dark .theme-tint {
+  background-color: color-mix(in srgb, var(--theme-color) 18%, transparent);
+}
+html.dark .secondary-tint {
+  background-color: color-mix(in srgb, var(--secondary-color) 18%, transparent);
+}
+html.dark .bg-sky-50 {
+  background-color: rgba(14, 165, 233, 0.14);
+}
+html.dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.14);
+}

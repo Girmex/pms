@@ -1,0 +1,5300 @@
+basePath: /api
+definitions:
+  dto.BOQLineItemDTO:
+    properties:
+      category:
+        type: string
+      description:
+        type: string
+      line_cost:
+        type: number
+      line_total:
+        type: number
+      markup_pct:
+        minimum: 0
+        type: number
+      quantity:
+        minimum: 0
+        type: number
+      section:
+        type: string
+      unit:
+        type: string
+      unit_cost:
+        minimum: 0
+        type: number
+      unit_price:
+        minimum: 0
+        type: number
+    type: object
+  dto.BankTransferActionRequest:
+    properties:
+      id:
+        type: integer
+      invoice_id:
+        type: integer
+      invoices_id:
+        type: integer
+    type: object
+  dto.ChangePasswordRequest:
+    properties:
+      confirm_password:
+        type: string
+      new_password:
+        minLength: 8
+        type: string
+      old_password:
+        type: string
+    required:
+    - confirm_password
+    - new_password
+    - old_password
+    type: object
+  dto.ChatPeerRequest:
+    properties:
+      opposite_user_id:
+        type: integer
+      user_id:
+        type: integer
+    type: object
+  dto.CommentRequest:
+    properties:
+      message:
+        type: string
+    required:
+    - message
+    type: object
+  dto.ConvertContactToLeadRequest:
+    properties:
+      assigned:
+        type: integer
+    type: object
+  dto.CreateBroadcastRequest:
+    properties:
+      message:
+        type: string
+      subject:
+        type: string
+      to_user:
+        items:
+          type: string
+        minItems: 1
+        type: array
+    required:
+    - message
+    - subject
+    - to_user
+    type: object
+  dto.CreateLanguageRequest:
+    properties:
+      active:
+        maximum: 1
+        minimum: 0
+        type: integer
+      language:
+        type: string
+      short_code:
+        maxLength: 10
+        minLength: 2
+        type: string
+    required:
+    - language
+    - short_code
+    type: object
+  dto.CreateProductRequest:
+    properties:
+      category:
+        type: string
+      name:
+        type: string
+      price:
+        minimum: 0
+        type: number
+      unit:
+        type: string
+      unit_cost:
+        minimum: 0
+        type: number
+    required:
+    - name
+    type: object
+  dto.CreateRoleRequest:
+    properties:
+      clone_from_id:
+        type: integer
+      description:
+        type: string
+      inherits_from:
+        type: integer
+      is_admin:
+        type: boolean
+      name:
+        type: string
+      permissions:
+        additionalProperties:
+          type: integer
+        type: object
+    type: object
+  dto.CreateUserRequest:
+    properties:
+      company:
+        type: string
+      delete_lead:
+        type: integer
+      email:
+        type: string
+      first_name:
+        type: string
+      groups:
+        type: integer
+      last_name:
+        type: string
+      password:
+        minLength: 8
+        type: string
+      password_confirm:
+        type: string
+      phone:
+        type: string
+    required:
+    - email
+    - first_name
+    - last_name
+    - password
+    - password_confirm
+    type: object
+  dto.EditGanttRequest:
+    properties:
+      ending_date:
+        type: string
+      is_project:
+        type: boolean
+      starting_date:
+        type: string
+      update_id:
+        type: string
+    required:
+    - ending_date
+    - starting_date
+    - update_id
+    type: object
+  dto.EditLanguageRequest:
+    properties:
+      active:
+        maximum: 1
+        minimum: 0
+        type: integer
+      id:
+        type: integer
+      language:
+        type: string
+      rtl:
+        type: boolean
+      short_code:
+        maxLength: 10
+        minLength: 2
+        type: string
+      status:
+        type: integer
+      translations:
+        additionalProperties:
+          type: string
+        type: object
+    required:
+    - id
+    - language
+    - short_code
+    type: object
+  dto.EditProductRequest:
+    properties:
+      category:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      price:
+        minimum: 0
+        type: number
+      unit:
+        type: string
+      unit_cost:
+        minimum: 0
+        type: number
+      update_id:
+        type: integer
+    required:
+    - name
+    type: object
+  dto.EditUserRequest:
+    properties:
+      company:
+        type: string
+      first_name:
+        type: string
+      groups:
+        type: integer
+      last_name:
+        type: string
+      old_profile_pic:
+        type: string
+      password:
+        minLength: 8
+        type: string
+      password_confirm:
+        type: string
+      phone:
+        type: string
+      update_id:
+        type: integer
+    type: object
+  dto.ForgotPasswordRequest:
+    properties:
+      email:
+        type: string
+      identity:
+        type: string
+    type: object
+  dto.LoginAsAdminRequest:
+    properties:
+      user_id:
+        type: integer
+    required:
+    - user_id
+    type: object
+  dto.LoginRequest:
+    properties:
+      email:
+        type: string
+      identity:
+        type: string
+      password:
+        type: string
+      remember:
+        type: boolean
+    required:
+    - password
+    type: object
+  dto.MilestoneInvoiceRequest:
+    properties:
+      due_date:
+        type: string
+      invoice_date:
+        type: string
+      milestone_pct:
+        maximum: 100
+        type: number
+      note:
+        type: string
+      retention_pct:
+        maximum: 100
+        minimum: 0
+        type: number
+      send_email_notification:
+        type: boolean
+      title:
+        type: string
+    type: object
+  dto.OrderCompletedRequest:
+    properties:
+      amount:
+        minimum: 0
+        type: number
+      invoice_id:
+        type: integer
+      invoices_id:
+        type: integer
+      payment_type:
+        type: string
+    required:
+    - payment_type
+    type: object
+  dto.ResetPasswordRequest:
+    properties:
+      code:
+        type: string
+      confirm_password:
+        type: string
+      new_password:
+        minLength: 8
+        type: string
+      password:
+        minLength: 8
+        type: string
+      password_confirm:
+        type: string
+    required:
+    - code
+    type: object
+  dto.SaveAttendanceRequest:
+    properties:
+      check_in:
+        type: string
+      check_out:
+        type: string
+      note:
+        type: string
+      update_id:
+        type: integer
+      user_id:
+        type: integer
+    type: object
+  dto.SaveCustomCodeRequest:
+    properties:
+      footer_code:
+        type: string
+      header_code:
+        type: string
+    type: object
+  dto.SaveEmailTemplateRequest:
+    properties:
+      message:
+        type: string
+      name:
+        type: string
+      subject:
+        type: string
+    required:
+    - message
+    - name
+    - subject
+    type: object
+  dto.SaveEstimateRequest:
+    properties:
+      due_date:
+        type: string
+      estimate_date:
+        type: string
+      line_items:
+        items:
+          $ref: '#/definitions/dto.BOQLineItemDTO'
+        type: array
+      note:
+        type: string
+      overhead_pct:
+        maximum: 100
+        minimum: 0
+        type: number
+      products_id:
+        items:
+          type: integer
+        type: array
+      project_id:
+        type: integer
+      send_email_notification:
+        type: boolean
+      status:
+        minimum: 0
+        type: integer
+      tax:
+        items:
+          type: integer
+        type: array
+      title:
+        type: string
+      to_id:
+        type: integer
+      update_id:
+        type: integer
+    required:
+    - to_id
+    type: object
+  dto.SaveExpenseRequest:
+    properties:
+      amount:
+        type: number
+      category:
+        type: string
+      client_id:
+        type: integer
+      date:
+        type: string
+      description:
+        type: string
+      old_receipt:
+        type: string
+      project_id:
+        type: integer
+      status:
+        minimum: 0
+        type: integer
+      team_member_id:
+        type: integer
+      update_id:
+        type: integer
+    required:
+    - description
+    type: object
+  dto.SaveInvoiceRequest:
+    properties:
+      due_date:
+        type: string
+      invoice_date:
+        type: string
+      items_id:
+        items:
+          type: integer
+        type: array
+      line_items:
+        items:
+          $ref: '#/definitions/dto.BOQLineItemDTO'
+        type: array
+      note:
+        type: string
+      overhead_pct:
+        maximum: 100
+        minimum: 0
+        type: number
+      products_id:
+        items:
+          type: integer
+        type: array
+      project_id:
+        type: integer
+      retention_pct:
+        maximum: 100
+        minimum: 0
+        type: number
+      send_email_notification:
+        type: boolean
+      status:
+        minimum: 0
+        type: integer
+      tax:
+        items:
+          type: integer
+        type: array
+      title:
+        type: string
+      to_id:
+        type: integer
+      update_id:
+        type: integer
+    required:
+    - to_id
+    type: object
+  dto.SaveLeadRequest:
+    properties:
+      assigned:
+        type: integer
+      company:
+        type: string
+      email:
+        type: string
+      mobile:
+        type: string
+      source:
+        type: string
+      status:
+        enum:
+        - new
+        - qualified
+        - discussion
+        - won
+        - lost
+        type: string
+      update_id:
+        type: integer
+      value:
+        type: string
+    required:
+    - company
+    type: object
+  dto.SaveLeaveRequest:
+    properties:
+      ending_date:
+        type: string
+      leave_days:
+        minimum: 0
+        type: integer
+      leave_reason:
+        type: string
+      starting_date:
+        type: string
+      status:
+        minimum: 0
+        type: integer
+      update_id:
+        type: integer
+      user_id:
+        type: integer
+    required:
+    - ending_date
+    - leave_reason
+    - starting_date
+    type: object
+  dto.SaveMaintenanceModeRequest:
+    properties:
+      maintenance_mode:
+        maximum: 1
+        minimum: 0
+        type: integer
+    type: object
+  dto.SaveMeetingRequest:
+    properties:
+      duration:
+        type: integer
+      send_email_notification:
+        type: boolean
+      starting_date_and_time:
+        type: string
+      status:
+        minimum: 0
+        type: integer
+      title:
+        type: string
+      update_id:
+        type: integer
+      users:
+        items:
+          type: integer
+        type: array
+    required:
+    - starting_date_and_time
+    - title
+    type: object
+  dto.SaveNoteRequest:
+    properties:
+      description:
+        type: string
+      id:
+        type: integer
+      update_id:
+        type: integer
+    required:
+    - description
+    type: object
+  dto.SavePermissionsRequest:
+    properties:
+      clients_permissions:
+        additionalProperties:
+          type: integer
+        type: object
+      permissions:
+        additionalProperties:
+          type: integer
+        type: object
+    type: object
+  dto.SaveProjectRequest:
+    properties:
+      budget:
+        minimum: 0
+        type: number
+      client_id:
+        type: integer
+      description:
+        type: string
+      ending_date:
+        type: string
+      send_email_notification:
+        type: boolean
+      starting_date:
+        type: string
+      status:
+        minimum: 0
+        type: integer
+      title:
+        maxLength: 255
+        minLength: 1
+        type: string
+      update_id:
+        type: integer
+      users:
+        items:
+          type: integer
+        type: array
+    required:
+    - title
+    type: object
+  dto.SaveTaskRequest:
+    properties:
+      description:
+        type: string
+      due_date:
+        type: string
+      priority:
+        minimum: 0
+        type: integer
+      project_id:
+        type: integer
+      send_email_notification:
+        type: boolean
+      starting_date:
+        type: string
+      status:
+        minimum: 0
+        type: integer
+      title:
+        maxLength: 255
+        minLength: 1
+        type: string
+      update_id:
+        type: integer
+      users:
+        items:
+          type: integer
+        type: array
+    required:
+    - project_id
+    - title
+    type: object
+  dto.SaveTaxRequest:
+    properties:
+      id:
+        type: integer
+      rate:
+        maximum: 100
+        minimum: 0
+        type: number
+      tax:
+        maximum: 100
+        minimum: 0
+        type: number
+      title:
+        type: string
+      update_id:
+        type: integer
+    required:
+    - title
+    type: object
+  dto.SaveTimesheetRequest:
+    properties:
+      ending_time:
+        type: string
+      note:
+        type: string
+      project_id:
+        type: integer
+      starting_time:
+        type: string
+      task_id:
+        type: integer
+      update_id:
+        type: integer
+      user_id:
+        type: integer
+    required:
+    - project_id
+    type: object
+  dto.SaveTodoRequest:
+    properties:
+      due_date:
+        type: string
+      id:
+        type: integer
+      todo:
+        type: string
+      update_id:
+        type: integer
+    required:
+    - todo
+    type: object
+  dto.SendChatMessageRequest:
+    properties:
+      message:
+        type: string
+      opposite_user_id:
+        type: integer
+      to_id:
+        type: integer
+    required:
+    - message
+    type: object
+  dto.StopTimerRequest:
+    properties:
+      id:
+        type: integer
+      note:
+        type: string
+      task_id:
+        type: integer
+    type: object
+  dto.SubmitContactRequest:
+    properties:
+      budget:
+        type: string
+      email:
+        type: string
+      location:
+        type: string
+      message:
+        type: string
+      name:
+        type: string
+      phone:
+        type: string
+      scopes:
+        items:
+          type: string
+        type: array
+      service:
+        type: string
+    required:
+    - name
+    type: object
+  dto.UpdateContactMessageRequest:
+    properties:
+      admin_note:
+        type: string
+      status:
+        enum:
+        - unread
+        - read
+        - replied
+        - archived
+        type: string
+    type: object
+  dto.UpdateRoleRequest:
+    properties:
+      description:
+        type: string
+      inherits_from:
+        type: integer
+      is_admin:
+        type: boolean
+      name:
+        type: string
+      permissions:
+        additionalProperties:
+          type: integer
+        type: object
+    required:
+    - description
+    type: object
+  dto.UpdateTaskStatusRequest:
+    properties:
+      id:
+        type: integer
+      status:
+        minimum: 0
+        type: integer
+    required:
+    - id
+    type: object
+  dto.UpdateTodoStatusRequest:
+    properties:
+      id:
+        type: integer
+      status:
+        maximum: 1
+        minimum: 0
+        type: integer
+    required:
+    - id
+    type: object
+  respond.APIResponse:
+    properties:
+      data: {}
+      error:
+        type: boolean
+      errors:
+        additionalProperties:
+          type: string
+        type: object
+      message:
+        type: string
+      pagination:
+        $ref: '#/definitions/respond.PaginationMeta'
+      summary: {}
+    type: object
+  respond.PaginationMeta:
+    properties:
+      page:
+        type: integer
+      per_page:
+        type: integer
+      total:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+info:
+  contact: {}
+  description: 'REST API for the Construction & Project Management Portal (Hexagonal
+    Go + Chi + PostgreSQL). Supports HTTP-only auth_token cookies and Authorization:
+    Bearer JWT tokens.'
+  title: PMS Construction & Project Management API
+  version: "1.0"
+paths:
+  /attendance:
+    get:
+      parameters:
+      - description: User ID
+        in: query
+        name: user_id
+        type: integer
+      - description: From date
+        in: query
+        name: from
+        type: string
+      - description: To date
+        in: query
+        name: to
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List attendance records (paginated)
+      tags:
+      - Attendance
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Attendance record
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveAttendanceRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Create attendance entry
+      tags:
+      - Attendance
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Attendance record
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveAttendanceRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Update attendance entry
+      tags:
+      - Attendance
+  /attendance/{id}:
+    delete:
+      parameters:
+      - description: Attendance ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete attendance record
+      tags:
+      - Attendance
+  /attendance/export:
+    get:
+      parameters:
+      - description: From date
+        in: query
+        name: from
+        type: string
+      - description: To date
+        in: query
+        name: to
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Language
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+      security:
+      - BearerAuth: []
+      summary: Export attendance records to Excel (.xlsx)
+      tags:
+      - Attendance
+  /attendance/in-out:
+    post:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Clock in or clock out
+      tags:
+      - Attendance
+  /auth/activate/{id}:
+    get:
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        type: integer
+      - description: Activation code
+        in: query
+        name: code
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Activate a user account
+      tags:
+      - Auth
+  /auth/change-password:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Password update
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.ChangePasswordRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Change own password
+      tags:
+      - Auth
+  /auth/create-user:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: New user details
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Create team member or client user (Admin)
+      tags:
+      - Auth
+  /auth/deactivate/{id}:
+    post:
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Deactivate a user account (Admin)
+      tags:
+      - Auth
+  /auth/edit-user:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Profile updates
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.EditUserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Update user or profile
+      tags:
+      - Auth
+  /auth/forgot-password:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Account email
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.ForgotPasswordRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      summary: Request password reset link
+      tags:
+      - Auth
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticate by email or username and set an HTTP-only auth_token
+        cookie
+      parameters:
+      - description: Credentials
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      summary: Sign in
+      tags:
+      - Auth
+  /auth/login-as-admin:
+    post:
+      consumes:
+      - application/json
+      description: Switch active session to another active user account
+      parameters:
+      - description: Target user
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.LoginAsAdminRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Impersonate user (Admin)
+      tags:
+      - Auth
+  /auth/logout:
+    post:
+      description: Clear the auth_token cookie
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      summary: Sign out
+      tags:
+      - Auth
+  /auth/me:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Get current session profile and permissions
+      tags:
+      - Auth
+  /auth/refresh-permissions:
+    post:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Refresh session permissions
+      tags:
+      - Auth
+  /auth/reset-password:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Reset token and new password
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.ResetPasswordRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      summary: Reset password using token code
+      tags:
+      - Auth
+  /auth/users/{id}:
+    delete:
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete a user account (Admin)
+      tags:
+      - Auth
+  /broadcast:
+    get:
+      parameters:
+      - description: From date
+        in: query
+        name: from
+        type: string
+      - description: To date
+        in: query
+        name: to
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List broadcast mail logs (Admin, paginated)
+      tags:
+      - Broadcast
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Broadcast payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateBroadcastRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Send broadcast email (Admin)
+      tags:
+      - Broadcast
+  /broadcast/{id}:
+    delete:
+      parameters:
+      - description: Broadcast ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete broadcast log (Admin)
+      tags:
+      - Broadcast
+  /broadcast/export:
+    get:
+      parameters:
+      - description: From date
+        in: query
+        name: from
+        type: string
+      - description: To date
+        in: query
+        name: to
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Language
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+      security:
+      - BearerAuth: []
+      summary: Export broadcast mail logs to Excel (.xlsx)
+      tags:
+      - Broadcast
+  /calendar:
+    get:
+      parameters:
+      - description: Project ID
+        in: query
+        name: project_id
+        type: integer
+      - description: Status ID
+        in: query
+        name: status
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Get calendar events
+      tags:
+      - Schedule
+  /chat/delete:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Peer user ID
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.ChatPeerRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete conversation history with peer
+      tags:
+      - Chat
+  /chat/mark-read:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Peer user ID
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.ChatPeerRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Mark conversation as read
+      tags:
+      - Chat
+  /chat/messages:
+    get:
+      parameters:
+      - description: Peer user ID
+        in: query
+        name: opposite_user_id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Get direct chat thread messages
+      tags:
+      - Chat
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Chat message
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SendChatMessageRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Send direct chat message
+      tags:
+      - Chat
+  /chat/users:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List chat peers with unread counts
+      tags:
+      - Chat
+  /comments/{commentId}:
+    delete:
+      parameters:
+      - description: Comment ID
+        in: path
+        name: commentId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete a comment
+      tags:
+      - Tasks
+  /contact-messages:
+    get:
+      parameters:
+      - description: Status (unread/read/replied/archived)
+        in: query
+        name: status
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: From date
+        in: query
+        name: from
+        type: string
+      - description: To date
+        in: query
+        name: to
+        type: string
+      - description: Conversion filter
+        in: query
+        name: converted
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List contact inquiries with summary counts (paginated)
+      tags:
+      - Contact Messages
+  /contact-messages/{id}:
+    delete:
+      parameters:
+      - description: Message ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete contact inquiry
+      tags:
+      - Contact Messages
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Message ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Update payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateContactMessageRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Update contact inquiry status or admin note
+      tags:
+      - Contact Messages
+  /contact-messages/{id}/convert-lead:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Message ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Assignee
+        in: body
+        name: body
+        schema:
+          $ref: '#/definitions/dto.ConvertContactToLeadRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Convert contact inquiry to CRM lead
+      tags:
+      - Contact Messages
+  /contact-messages/export:
+    get:
+      parameters:
+      - description: Status
+        in: query
+        name: status
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Language
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+      security:
+      - BearerAuth: []
+      summary: Export contact messages to Excel (.xlsx)
+      tags:
+      - Contact Messages
+  /dashboard:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Get role-aware dashboard KPIs and charts
+      tags:
+      - Dashboard
+  /estimates:
+    get:
+      parameters:
+      - description: Client user ID
+        in: query
+        name: to_id
+        type: integer
+      - description: Project ID
+        in: query
+        name: project_id
+        type: integer
+      - description: Status
+        in: query
+        name: status
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: From date
+        in: query
+        name: from
+        type: string
+      - description: To date
+        in: query
+        name: to
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List BOQ estimates (paginated)
+      tags:
+      - Estimates
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Estimate payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveEstimateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Create BOQ estimate
+      tags:
+      - Estimates
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Estimate payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveEstimateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Update BOQ estimate
+      tags:
+      - Estimates
+  /estimates/{id}:
+    delete:
+      parameters:
+      - description: Estimate ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete estimate
+      tags:
+      - Estimates
+    get:
+      parameters:
+      - description: Estimate ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Get BOQ estimate detail
+      tags:
+      - Estimates
+  /estimates/{id}/accept:
+    post:
+      parameters:
+      - description: Estimate ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Accept estimate
+      tags:
+      - Estimates
+  /estimates/{id}/convert-to-invoice:
+    post:
+      parameters:
+      - description: Estimate ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Convert estimate into full invoice
+      tags:
+      - Estimates
+  /estimates/{id}/milestone-invoice:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Estimate ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Milestone details
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.MilestoneInvoiceRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Generate milestone IPC invoice from estimate
+      tags:
+      - Estimates
+  /estimates/{id}/pdf:
+    get:
+      parameters:
+      - description: Estimate ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/pdf
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+      security:
+      - BearerAuth: []
+      summary: Download estimate BOQ PDF
+      tags:
+      - Estimates
+  /estimates/{id}/reject:
+    post:
+      parameters:
+      - description: Estimate ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Reject estimate
+      tags:
+      - Estimates
+  /estimates/export:
+    get:
+      parameters:
+      - description: Status
+        in: query
+        name: status
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Language
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+      security:
+      - BearerAuth: []
+      summary: Export estimates to Excel (.xlsx)
+      tags:
+      - Estimates
+  /expenses:
+    get:
+      parameters:
+      - description: Team member ID
+        in: query
+        name: team_member_id
+        type: integer
+      - description: Client ID
+        in: query
+        name: client_id
+        type: integer
+      - description: Project ID
+        in: query
+        name: project_id
+        type: integer
+      - description: Category
+        in: query
+        name: category
+        type: string
+      - description: From date
+        in: query
+        name: from
+        type: string
+      - description: To date
+        in: query
+        name: to
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List expenses (paginated)
+      tags:
+      - Expenses
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Expense payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveExpenseRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Create expense
+      tags:
+      - Expenses
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Expense payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveExpenseRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Update expense
+      tags:
+      - Expenses
+  /expenses/{id}:
+    delete:
+      parameters:
+      - description: Expense ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete expense
+      tags:
+      - Expenses
+  /expenses/{id}/approve:
+    post:
+      parameters:
+      - description: Expense ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Approve expense (Admin)
+      tags:
+      - Expenses
+  /expenses/{id}/reject:
+    post:
+      parameters:
+      - description: Expense ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Reject expense (Admin)
+      tags:
+      - Expenses
+  /expenses/export:
+    get:
+      parameters:
+      - description: Category
+        in: query
+        name: category
+        type: string
+      - description: From date
+        in: query
+        name: from
+        type: string
+      - description: To date
+        in: query
+        name: to
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Language
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+      security:
+      - BearerAuth: []
+      summary: Export expenses to Excel (.xlsx)
+      tags:
+      - Expenses
+  /gantt:
+    get:
+      parameters:
+      - description: Project ID
+        in: query
+        name: project_id
+        type: integer
+      - description: Status ID
+        in: query
+        name: status
+        type: integer
+      - description: User ID
+        in: query
+        name: user
+        type: integer
+      - description: Client ID
+        in: query
+        name: client
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Get Gantt timeline items
+      tags:
+      - Schedule
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Timeline dates
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.EditGanttRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Update Gantt bar start/end dates
+      tags:
+      - Schedule
+  /health:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      summary: Health check
+      tags:
+      - System
+  /invoices:
+    get:
+      parameters:
+      - description: Client user ID
+        in: query
+        name: to_id
+        type: integer
+      - description: Project ID
+        in: query
+        name: project_id
+        type: integer
+      - description: Status
+        in: query
+        name: status
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: From date
+        in: query
+        name: from
+        type: string
+      - description: To date
+        in: query
+        name: to
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List invoices (paginated)
+      tags:
+      - Invoices
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Invoice payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveInvoiceRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Create invoice (Admin)
+      tags:
+      - Invoices
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Invoice payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveInvoiceRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Update invoice (Admin)
+      tags:
+      - Invoices
+  /invoices/{id}:
+    delete:
+      parameters:
+      - description: Invoice ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete invoice (Admin)
+      tags:
+      - Invoices
+    get:
+      parameters:
+      - description: Invoice ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Get invoice detail
+      tags:
+      - Invoices
+  /invoices/{id}/chapa-session:
+    post:
+      parameters:
+      - description: Invoice ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Initialize Chapa checkout session for invoice
+      tags:
+      - Payments
+  /invoices/{id}/convert-to-estimate:
+    post:
+      parameters:
+      - description: Invoice ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Convert invoice to estimate (Admin)
+      tags:
+      - Invoices
+  /invoices/{id}/pdf:
+    get:
+      parameters:
+      - description: Invoice ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/pdf
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+      security:
+      - BearerAuth: []
+      summary: Download invoice PDF
+      tags:
+      - Invoices
+  /invoices/accept-bank:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Invoice ID
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.BankTransferActionRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Approve bank transfer payment (Admin)
+      tags:
+      - Payments
+  /invoices/chapa-verify:
+    get:
+      parameters:
+      - description: Chapa transaction reference
+        in: query
+        name: tx_ref
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Verify Chapa payment transaction
+      tags:
+      - Payments
+  /invoices/export:
+    get:
+      parameters:
+      - description: Status
+        in: query
+        name: status
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Language
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+      security:
+      - BearerAuth: []
+      summary: Export invoices to Excel (.xlsx)
+      tags:
+      - Invoices
+  /invoices/order-completed:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Payment payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.OrderCompletedRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Record invoice payment or bank receipt upload
+      tags:
+      - Payments
+  /invoices/payments:
+    get:
+      parameters:
+      - description: Status
+        in: query
+        name: status
+        type: string
+      - description: Payment method
+        in: query
+        name: payment_type
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: From date
+        in: query
+        name: from
+        type: string
+      - description: To date
+        in: query
+        name: to
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List payments (paginated)
+      tags:
+      - Payments
+  /invoices/payments/export:
+    get:
+      parameters:
+      - description: Status
+        in: query
+        name: status
+        type: string
+      - description: Payment method
+        in: query
+        name: payment_type
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Language
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+      security:
+      - BearerAuth: []
+      summary: Export payments to Excel (.xlsx)
+      tags:
+      - Payments
+  /invoices/project-summary/{id}:
+    get:
+      parameters:
+      - description: Project ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Get project cost vs billed summary
+      tags:
+      - Invoices
+  /invoices/reject-bank:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Invoice ID
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.BankTransferActionRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Reject bank transfer payment (Admin)
+      tags:
+      - Payments
+  /languages:
+    get:
+      parameters:
+      - description: 1 for active only
+        in: query
+        name: active
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      summary: List languages (paginated)
+      tags:
+      - Languages
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Language payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateLanguageRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Create language (Admin)
+      tags:
+      - Languages
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Language payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.EditLanguageRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Update language and translations (Admin)
+      tags:
+      - Languages
+  /languages/{id}:
+    delete:
+      parameters:
+      - description: Language ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete language (Admin)
+      tags:
+      - Languages
+  /leads:
+    get:
+      parameters:
+      - description: Assigned user ID
+        in: query
+        name: assigned
+        type: integer
+      - description: Status
+        in: query
+        name: status
+        type: string
+      - description: From date
+        in: query
+        name: from
+        type: string
+      - description: To date
+        in: query
+        name: to
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List CRM leads (paginated)
+      tags:
+      - Leads
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Lead payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveLeadRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Create CRM lead
+      tags:
+      - Leads
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Lead payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveLeadRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Update CRM lead
+      tags:
+      - Leads
+  /leads/{id}:
+    delete:
+      parameters:
+      - description: Lead ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete CRM lead
+      tags:
+      - Leads
+  /leads/export:
+    get:
+      parameters:
+      - description: Status
+        in: query
+        name: status
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Language
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+      security:
+      - BearerAuth: []
+      summary: Export CRM leads to Excel (.xlsx)
+      tags:
+      - Leads
+  /leaves:
+    get:
+      parameters:
+      - description: User ID
+        in: query
+        name: user_id
+        type: integer
+      - description: Status
+        in: query
+        name: status
+        type: string
+      - description: From date
+        in: query
+        name: from
+        type: string
+      - description: To date
+        in: query
+        name: to
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List leave requests (paginated)
+      tags:
+      - Leaves
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Leave payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveLeaveRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Submit leave request
+      tags:
+      - Leaves
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Leave payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveLeaveRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Update or approve/reject leave request
+      tags:
+      - Leaves
+  /leaves/{id}:
+    delete:
+      parameters:
+      - description: Leave ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete leave request
+      tags:
+      - Leaves
+  /leaves/export:
+    get:
+      parameters:
+      - description: Status
+        in: query
+        name: status
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Language
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+      security:
+      - BearerAuth: []
+      summary: Export leave requests to Excel (.xlsx)
+      tags:
+      - Leaves
+  /meetings:
+    get:
+      parameters:
+      - description: Status
+        in: query
+        name: status
+        type: string
+      - description: From date
+        in: query
+        name: from
+        type: string
+      - description: To date
+        in: query
+        name: to
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List video meetings (paginated)
+      tags:
+      - Meetings
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Meeting payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveMeetingRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Schedule video meeting
+      tags:
+      - Meetings
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Meeting payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveMeetingRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Update video meeting
+      tags:
+      - Meetings
+  /meetings/{id}:
+    delete:
+      parameters:
+      - description: Meeting ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete meeting
+      tags:
+      - Meetings
+    get:
+      parameters:
+      - description: Meeting ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Get meeting details
+      tags:
+      - Meetings
+  /meetings/{id}/end:
+    post:
+      parameters:
+      - description: Meeting ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: End live meeting
+      tags:
+      - Meetings
+  /meetings/export:
+    get:
+      parameters:
+      - description: Status
+        in: query
+        name: status
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Language
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+      security:
+      - BearerAuth: []
+      summary: Export meetings to Excel (.xlsx)
+      tags:
+      - Meetings
+  /notes:
+    get:
+      parameters:
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List personal notes (paginated)
+      tags:
+      - Collaboration
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Note payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveNoteRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Create note
+      tags:
+      - Collaboration
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Note payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveNoteRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Update note
+      tags:
+      - Collaboration
+  /notes/{id}:
+    delete:
+      parameters:
+      - description: Note ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete note
+      tags:
+      - Collaboration
+  /notifications:
+    get:
+      parameters:
+      - description: 0 or 1
+        in: query
+        name: is_read
+        type: string
+      - description: Type
+        in: query
+        name: type
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List notifications (paginated)
+      tags:
+      - Notifications
+  /notifications/{id}:
+    delete:
+      parameters:
+      - description: Notification ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete notification
+      tags:
+      - Notifications
+  /notifications/live:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Poll live notifications and unread chat count
+      tags:
+      - Notifications
+  /notifications/mark-read:
+    post:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Mark all notifications read
+      tags:
+      - Notifications
+  /permission-audit-logs:
+    get:
+      parameters:
+      - description: Action filter
+        in: query
+        name: action
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List permission audit logs (Admin, paginated)
+      tags:
+      - Roles & Permissions
+  /permission-modules:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List permission modules catalog (Admin)
+      tags:
+      - Roles & Permissions
+  /products:
+    get:
+      parameters:
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Category
+        in: query
+        name: category
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List catalog products / rates (paginated)
+      tags:
+      - Products & Taxes
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Product payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateProductRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Create catalog rate item
+      tags:
+      - Products & Taxes
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Product payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.EditProductRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Update catalog rate item
+      tags:
+      - Products & Taxes
+  /products/{id}:
+    delete:
+      parameters:
+      - description: Product ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete catalog rate item
+      tags:
+      - Products & Taxes
+  /products/export:
+    get:
+      parameters:
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Category
+        in: query
+        name: category
+        type: string
+      - description: Language
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+      security:
+      - BearerAuth: []
+      summary: Export catalog products to Excel (.xlsx)
+      tags:
+      - Products & Taxes
+  /projects:
+    get:
+      parameters:
+      - description: Status ID
+        in: query
+        name: status
+        type: integer
+      - description: Assigned user ID
+        in: query
+        name: user
+        type: integer
+      - description: Client user ID
+        in: query
+        name: client
+        type: integer
+      - description: Search keyword
+        in: query
+        name: search
+        type: string
+      - description: Sort mode (latest/oldest/name)
+        in: query
+        name: sort
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List projects (paginated)
+      tags:
+      - Projects
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Project payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveProjectRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Create project
+      tags:
+      - Projects
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Project payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveProjectRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Update project
+      tags:
+      - Projects
+  /projects/{id}:
+    delete:
+      parameters:
+      - description: Project ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete project
+      tags:
+      - Projects
+    get:
+      parameters:
+      - description: Project ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Get project details
+      tags:
+      - Projects
+  /projects/{id}/comments:
+    get:
+      parameters:
+      - description: Project ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List project comments
+      tags:
+      - Projects
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Project ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Comment text
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CommentRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Add project comment
+      tags:
+      - Projects
+  /projects/{id}/files:
+    get:
+      parameters:
+      - description: Project ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List project files
+      tags:
+      - Projects
+    post:
+      consumes:
+      - multipart/form-data
+      parameters:
+      - description: Project ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Attachment
+        in: formData
+        name: file
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Upload file to project
+      tags:
+      - Projects
+  /projects/export:
+    get:
+      parameters:
+      - description: Status ID
+        in: query
+        name: status
+        type: integer
+      - description: User ID
+        in: query
+        name: user
+        type: integer
+      - description: Client ID
+        in: query
+        name: client
+        type: integer
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Sort
+        in: query
+        name: sort
+        type: string
+      - description: Language
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+      security:
+      - BearerAuth: []
+      summary: Export projects to Excel (.xlsx)
+      tags:
+      - Projects
+  /projects/files/{fileId}:
+    delete:
+      parameters:
+      - description: File ID
+        in: path
+        name: fileId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete project file
+      tags:
+      - Projects
+  /projects/statuses:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List project statuses
+      tags:
+      - Projects
+  /public/contact:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Contact inquiry
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SubmitContactRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      summary: Submit public contact/quote inquiry (Public)
+      tags:
+      - Public
+  /public/quote:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Quote payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveLeadRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      summary: Submit public quote request (Public)
+      tags:
+      - Public
+  /reports/income:
+    get:
+      parameters:
+      - description: From date
+        in: query
+        name: from
+        type: string
+      - description: To date
+        in: query
+        name: to
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Get income report rows (Admin, paginated)
+      tags:
+      - Finance & Cashflow
+  /reports/income-vs-expenses:
+    get:
+      parameters:
+      - description: From date (YYYY-MM-DD)
+        in: query
+        name: from
+        type: string
+      - description: To date (YYYY-MM-DD)
+        in: query
+        name: to
+        type: string
+      - description: Search date or amount
+        in: query
+        name: search
+        type: string
+      - description: Set nonzero for active days only
+        in: query
+        name: activity
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Get paginated daily cashflow (Income vs Expenses)
+      tags:
+      - Finance & Cashflow
+  /reports/income-vs-expenses/export:
+    get:
+      parameters:
+      - description: From date
+        in: query
+        name: from
+        type: string
+      - description: To date
+        in: query
+        name: to
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Activity filter
+        in: query
+        name: activity
+        type: string
+      - description: Language
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+      security:
+      - BearerAuth: []
+      summary: Export Income vs Expenses summary and daily breakdown to Excel (.xlsx)
+      tags:
+      - Finance & Cashflow
+  /roles:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List role groups and permissions
+      tags:
+      - Roles & Permissions
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Role payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateRoleRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Create custom role group (Admin)
+      tags:
+      - Roles & Permissions
+  /roles/{id}:
+    delete:
+      parameters:
+      - description: Role ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete custom role group (Admin)
+      tags:
+      - Roles & Permissions
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Role ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Role payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateRoleRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Update role group and permissions (Admin)
+      tags:
+      - Roles & Permissions
+  /settings:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Get all portal configuration settings
+      tags:
+      - Settings
+  /settings/company:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Save company profile settings
+      tags:
+      - Settings
+  /settings/custom-code:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Custom code
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveCustomCodeRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Save custom header/footer scripts
+      tags:
+      - Settings
+  /settings/email:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Save SMTP email configuration
+      tags:
+      - Settings
+  /settings/email-templates:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Template payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveEmailTemplateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Update email template
+      tags:
+      - Settings
+  /settings/email-templates/{name}:
+    get:
+      parameters:
+      - description: Template name
+        in: path
+        name: name
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Get email template by name
+      tags:
+      - Settings
+  /settings/general:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Save general settings & branding logos
+      tags:
+      - Settings
+  /settings/livechat:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Save livechat configuration
+      tags:
+      - Settings
+  /settings/maintenance-mode:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Maintenance mode (0 or 1)
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveMaintenanceModeRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Toggle maintenance mode
+      tags:
+      - Settings
+  /settings/payment:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Save payment gateway configuration
+      tags:
+      - Settings
+  /settings/permissions:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Permissions matrix
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SavePermissionsRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Save system role permissions matrix (Admin)
+      tags:
+      - Roles & Permissions
+  /settings/public:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      summary: Get public site settings and Website CMS content
+      tags:
+      - Public
+  /settings/website:
+    put:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Save public Website CMS configuration (Admin)
+      tags:
+      - Settings
+  /settings/website/upload:
+    post:
+      consumes:
+      - multipart/form-data
+      parameters:
+      - description: Asset image
+        in: formData
+        name: image
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Upload Website CMS asset image (Admin)
+      tags:
+      - Settings
+  /tasks:
+    get:
+      parameters:
+      - description: Project ID
+        in: query
+        name: project_id
+        type: integer
+      - description: User ID
+        in: query
+        name: user
+        type: integer
+      - description: Status ID
+        in: query
+        name: status
+        type: integer
+      - description: Priority ID
+        in: query
+        name: priority
+        type: integer
+      - description: Upcoming days
+        in: query
+        name: upcoming
+        type: integer
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List tasks (paginated)
+      tags:
+      - Tasks
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Task payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveTaskRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Create task
+      tags:
+      - Tasks
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Task payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveTaskRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Update task
+      tags:
+      - Tasks
+  /tasks/{id}:
+    delete:
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete task
+      tags:
+      - Tasks
+    get:
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Get task by ID
+      tags:
+      - Tasks
+  /tasks/{id}/comments:
+    get:
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List task comments
+      tags:
+      - Tasks
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Comment text
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CommentRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Add task comment
+      tags:
+      - Tasks
+  /tasks/{id}/files:
+    get:
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List task files
+      tags:
+      - Tasks
+    post:
+      consumes:
+      - multipart/form-data
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Attachment
+        in: formData
+        name: file
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Upload task file
+      tags:
+      - Tasks
+  /tasks/export:
+    get:
+      parameters:
+      - description: Project ID
+        in: query
+        name: project_id
+        type: integer
+      - description: Status ID
+        in: query
+        name: status
+        type: integer
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Language
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+      security:
+      - BearerAuth: []
+      summary: Export tasks to Excel (.xlsx)
+      tags:
+      - Tasks
+  /tasks/files/{fileId}:
+    delete:
+      parameters:
+      - description: File ID
+        in: path
+        name: fileId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete task file
+      tags:
+      - Tasks
+  /tasks/meta:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Get task status and priority metadata
+      tags:
+      - Tasks
+  /tasks/status:
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: Status payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateTaskStatusRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Update task status
+      tags:
+      - Tasks
+  /taxes:
+    get:
+      parameters:
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List taxes (paginated)
+      tags:
+      - Products & Taxes
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Tax payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveTaxRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Create or update tax rule
+      tags:
+      - Products & Taxes
+  /taxes/{id}:
+    delete:
+      parameters:
+      - description: Tax ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete tax rule
+      tags:
+      - Products & Taxes
+  /timesheet:
+    get:
+      parameters:
+      - description: User ID
+        in: query
+        name: user_id
+        type: integer
+      - description: Project ID
+        in: query
+        name: project_id
+        type: integer
+      - description: From date
+        in: query
+        name: from
+        type: string
+      - description: To date
+        in: query
+        name: to
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List timesheet entries (paginated)
+      tags:
+      - Timesheet
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Timesheet payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveTimesheetRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Create timesheet entry or start timer
+      tags:
+      - Timesheet
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Timesheet payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveTimesheetRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Update timesheet entry
+      tags:
+      - Timesheet
+  /timesheet/{id}:
+    delete:
+      parameters:
+      - description: Timesheet ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete timesheet entry
+      tags:
+      - Timesheet
+  /timesheet/export:
+    get:
+      parameters:
+      - description: From date
+        in: query
+        name: from
+        type: string
+      - description: To date
+        in: query
+        name: to
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Language
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+      security:
+      - BearerAuth: []
+      summary: Export timesheet entries to Excel (.xlsx)
+      tags:
+      - Timesheet
+  /timesheet/stop:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Timer info
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.StopTimerRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Stop active timesheet timer
+      tags:
+      - Timesheet
+  /todo:
+    get:
+      parameters:
+      - description: Filter (today/upcoming/pending/overdue/finished)
+        in: query
+        name: filter
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List user ToDo items (paginated)
+      tags:
+      - Collaboration
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: ToDo payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveTodoRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Create ToDo item
+      tags:
+      - Collaboration
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: ToDo payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SaveTodoRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Update ToDo item
+      tags:
+      - Collaboration
+  /todo/{id}:
+    delete:
+      parameters:
+      - description: ToDo ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete ToDo item
+      tags:
+      - Collaboration
+  /todo/export:
+    get:
+      parameters:
+      - description: Filter
+        in: query
+        name: filter
+        type: string
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Language
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+      security:
+      - BearerAuth: []
+      summary: Export ToDo items to Excel (.xlsx)
+      tags:
+      - Collaboration
+  /todo/status:
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: Status payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateTodoStatusRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Toggle ToDo completion status
+      tags:
+      - Collaboration
+  /users/{id}:
+    get:
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Get user by ID
+      tags:
+      - Users
+  /users/all:
+    get:
+      parameters:
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Role ID
+        in: query
+        name: group_id
+        type: integer
+      - description: Active
+        in: query
+        name: active
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List all system users (paginated)
+      tags:
+      - Users
+  /users/clients:
+    get:
+      parameters:
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: 1 or 0
+        in: query
+        name: active
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: integer
+      - description: Per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List clients (paginated)
+      tags:
+      - Users
+  /users/clients/export:
+    get:
+      parameters:
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Active flag
+        in: query
+        name: active
+        type: string
+      - description: Language
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+      security:
+      - BearerAuth: []
+      summary: Export clients to Excel (.xlsx)
+      tags:
+      - Users
+  /users/company:
+    get:
+      parameters:
+      - description: Target user ID (Admin)
+        in: query
+        name: user_id
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Get company details for user
+      tags:
+      - Users
+  /users/profile:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Get authenticated user profile
+      tags:
+      - Users
+  /users/team:
+    get:
+      parameters:
+      - description: Search name/email/role
+        in: query
+        name: search
+        type: string
+      - description: Role group ID
+        in: query
+        name: group_id
+        type: integer
+      - description: 1 or 0
+        in: query
+        name: active
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Items per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/respond.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List internal team members (paginated)
+      tags:
+      - Users
+  /users/team/export:
+    get:
+      parameters:
+      - description: Search
+        in: query
+        name: search
+        type: string
+      - description: Role group ID
+        in: query
+        name: group_id
+        type: integer
+      - description: Active flag
+        in: query
+        name: active
+        type: string
+      - description: Language (en/amharic)
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+      security:
+      - BearerAuth: []
+      summary: Export team members to Excel (.xlsx)
+      tags:
+      - Users
+  /ws:
+    get:
+      produces:
+      - application/json
+      responses:
+        "101":
+          description: Switching Protocols
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Connect WebSocket for live chat, contact inquiries, and notifications
+      tags:
+      - Realtime
+securityDefinitions:
+  BearerAuth:
+    description: 'Enter JWT token as: Bearer <token> (or sign in via /auth/login to
+      set auth_token cookie)'
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

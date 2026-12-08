@@ -1,0 +1,55 @@
+# Dependencies
+**/node_modules/
+node_modules/
+
+# Next.js / Frontend build & cache
+**/.next/
+.next/
+**/out/
+**/build/
+**/dist/
+**/coverage/
+frontend/next-env.d.ts
+*.tsbuildinfo
+
+# Environment variables & secrets (keep examples)
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Go binaries, builds, test & coverage outputs
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+backend/bin/
+backend/tmp/
+backend/pms-server*
+
+# Runtime uploads & generated media artifacts
+backend/uploads/
+!backend/uploads/.gitkeep
+*.mp4
+docs/*.mp4
+
+# Logs & package manager caches
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
